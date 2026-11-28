@@ -32,7 +32,7 @@ nav { display: flex; align-items: center; gap: 20px; }
 .catch { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(images/IMG-20261118-WA2427.jpg); background-position: center; background-size: cover; padding: 50px 24px; text-align: center; color: #fff; border-radius: 0 0 24px 24px; max-width: 1100px; margin: 16px auto; }
 .catch h2 { font-size: 26px; line-height: 1.4; font-style: italic; max-width: 700px; margin: 0 auto 12px; }
 .catch p span { color: #ffd60a; }
-.catch p { font-size: 16px; line-height: 1.7; opacity: 0.95; }
+.catch p { font-size: 14px; line-height: 1.7; opacity: 0.95; }
 .cta-btn { display: inline-block; margin-top: 20px; background: var(--RED); color: #fff; text-decoration: none; padding: 12px 28px; border-radius: 30px; font-weight: bold; }
 
 /* ===== SHOP ===== */
