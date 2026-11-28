@@ -12,10 +12,9 @@
       <img src="images/logo.jpg" alt="Magnesia Cakes Logo">
     </div>
 
-     <div class="biz-name"><h2>MAGNESIA CAKES</h2></div>
+    <div class="biz-name"><h2>MAGNESIA CAKES</h2></div>
 
     <nav>
-      <!-- Search Area -->
       <div class="search-wrap">
         <input type="text" id="searchBar" class="search-bar" placeholder="Search cakes...">
         <button class="search-btn" onclick="toggleSearch()" aria-label="Search">
@@ -23,29 +22,31 @@
         </button>
       </div>
 
-      <!-- Nav Links -->
       <ul class="nav-links">
         <li><a href="#">Home</a></li>
-        <li><a href="#">All Cakes</a></li>
-        <li><a href="#">Birthday Cakes</a></li>
-        <li><a href="#">Desserts</a></li>
+        <li><a href="#shop">All Cakes</a></li>
+        <li><a href="#shop">Birthday Cakes</a></li>
+        <li><a href="#shop">Desserts</a></li>
+        <li><a href="#cartBox" class="cart-icon">🛒 <span id="cartCount">0</span></a></li>
       </ul>
 
-      <!-- Hamburger for mobile -->
       <button class="hamburger" onclick="toggleMenu()">☰</button>
     </nav>
   </header>
 
   <!-- Hero / Catch -->
   <section class="catch">
-    <h2>Order Magnesia Cakes, Baked with Premium Gladness and Love for the Satisfaction of Our Esteemed Cake Lovers from as low as <span>₦25,500</span></h2>
-    <p>Quickest Delivery<br>Free Sparklers<br>Abuja's No 1 Trusted Premium Cake Store</p>
-    <a href="#" class="cta-btn">Order Now →</a>
+    <h2>Beautifully crafted cakes. Unforgettable flavours.
+      <br>Made with love.
+    </h2>
+      <p>Birthday Cakes, Anniversary Cakes, Celebration Cakes and more..... from as low as <span>₦25,500</span></p>
+    <p style="font-weight: 900;">Quickest Delivery <span>&#9679</span> Free Sparklers <span>&#9679</span> Abuja's No 1 Trusted Premium Cake Store</p>
+    <a href="#shop" class="cta-btn">Order Now →</a>
   </section>
 
   <div class="statements">
     <div class="statement-content">
-      <h2>💰 Affordable</h2>
+      <h2>💵 Affordable</h2>
       <p>Our Cakes are delicious, affordable and special</p>
     </div>
     <div class="statement-content">
@@ -53,7 +54,7 @@
       <p>We add free sparklers to any cake you order from us</p>
     </div>
     <div class="statement-content">
-      <h2>🚀✔️🏃🏽 Express Shipping</h2>
+      <h2>🚀✔️🎯 Express Shipping</h2>
       <p>Very fast delivery, we deliver even at the shortest notice</p>
     </div>
     <div class="client-anime">
@@ -62,64 +63,121 @@
     </div>
   </div>
 
-<script>
- // --- Search ---
-function toggleSearch() {
-  const bar = document.getElementById('searchBar');
-  bar.classList.toggle('open');
-  if (bar.classList.contains('open')) {
-    bar.focus();
-  }
-}
+  <section id="shop">
+    <h2>Our Cakes</h2>
+    <p class="best">Best Sellers</p>
+    <div class="grid">
+      <div class="card" data-id="1" data-name="Father Shugar's Pinky Cake" data-price="25500">
+        <img src="images/c-1.jpg" alt="Father Shugar's Pinky Cake">
+        <div class="card-body">
+          <p><b>Father Shugar's Pinky Cake</b></p>
+          <p><small>Color: Gold/Pink</small></p>
+          <p><small>Price: <span class="slash">₦28,500</span></small></p>
+          <p><small>Now ₦25,500</small></p>
+        </div>
+        <button class="ATC">Add to Cart</button>
+      </div>
 
-function toggleMenu() {
-  const links = document.querySelector('.nav-links');
-  links.classList.toggle('show');
-}
+      <div class="card" data-id="2" data-name="Luxury Nyben Cake" data-price="25500">
+        <img src="images/c-2.jpg" alt="Luxury Nyben Cake">
+        <div class="card-body">
+          <p><b>Luxury Nyben Cake</b></p>
+          <p><small>Color: Black</small></p>
+          <p><small>Price: <span class="slash">₦28,000</span></small></p>
+          <p><small>Now ₦25,500</small></p>
+        </div>
+        <button class="ATC">Add to Cart</button>
+      </div>
 
-// Close search when you click outside
-document.addEventListener('click', function(e) {
-  const wrap = document.querySelector('.search-wrap');
-  const bar = document.getElementById('searchBar');
-  if (!wrap.contains(e.target)) {
-    bar.classList.remove('open');
-  }
-});
+      <div class="card" data-id="3" data-name="Coin Berry Cake" data-price="25500">
+        <img src="images/c-3.jpg" alt="Coin Berry Cake">
+        <div class="card-body">
+          <p><b>Coin Berry Cake</b></p>
+          <p><small>Color: Various</small></p>
+          <p><small>Price: <span class="slash">₦26,800</span></small></p>
+          <p><small>Now ₦25,500</small></p>
+        </div>
+        <button class="ATC">Add to Cart</button>
+      </div>
 
-// --- Counter: Only when visible on screen ---
-const counter = document.getElementById('counter');
-const target = 101231;
-const duration = 2500; // 2.5 seconds
-let hasCounted = false;
+      <div class="card" data-id="4" data-name="Cake for the Wifey" data-price="25500">
+        <img src="images/c-4.jpg" alt="Cake for the Wifey">
+        <div class="card-body">
+          <p><b>Cake for the Wifey</b></p>
+          <p><small>Color: Blue, Red & Gold</small></p>
+          <p><small>Price: <span class="slash">₦28,000</span></small></p>
+          <p><small>Now ₦25,500</small></p>
+        </div>
+        <button class="ATC">Add to Cart</button>
+      </div>
 
-function startCount() {
-  const startTime = performance.now();
+      <div class="card" data-id="5" data-name="Cake for the Hubby" data-price="25500">
+        <img src="images/c-5.jpg" alt="Cake for the Hubby">
+        <div class="card-body">
+          <p><b>Cake for the Hubby</b></p>
+          <p><small>Color: Blue, Red & Navy blue</small></p>
+          <p><small>Price: <span class="slash">₦28,000</span></small></p>
+          <p><small>Now ₦25,500</small></p>
+        </div>
+        <button class="ATC">Add to Cart</button>
+      </div>
 
-  function animateCount(now) {
-    const progress = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3); // smooth ease-out
-    counter.textContent = Math.floor(eased * target).toLocaleString();
-    if (progress < 1) {
-      requestAnimationFrame(animateCount);
-    }
-  }
-  requestAnimationFrame(animateCount);
-}
+      <div class="card" data-id="6" data-name="Ayomide's Special" data-price="25500">
+        <img src="images/cake-9.jpg" alt="Ayomide's Special">
+        <div class="card-body">
+          <p><b>Ayomide's Special</b></p>
+          <p><small>Color: White & Black</small></p>
+          <p><small>Price: <span class="slash">₦28,000</span></small></p>
+          <p><small>Now ₦25,500</small></p>
+        </div>
+        <button class="ATC">Add to Cart</button>
+      </div>
+    </div>
 
-const observer = new IntersectionObserver((entries) => {
-  // entries[0].isIntersecting = true when the number is on screen
-  if (entries[0].isIntersecting && !hasCounted) {
-    hasCounted = true;
-    startCount();
-    observer.unobserve(counter); // run only once, don't restart
-  }
-}, {
-  threshold: 0.5 // wait until at least 50% of the number is visible
-});
+    <!-- Cart Display -->
+    <div id="cartBox">
+      <h3>Your Cart</h3>
+      <div id="cartItems"></div>
+      <p><b>Total: ₦<span id="cartTotal">0</span></b></p>
+      <a id="checkoutWA" href="#" target="_blank">Checkout on WhatsApp</a>
+    </div>
+  </section>
 
-if (counter) {
-  observer.observe(counter);
-}
-</script>
+  <!-- Google Map -->
+  <section class="map-section">
+    <h2>Find Us In Abuja</h2>
+    <p>Come taste happiness — or order online and we deliver to you.</p>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps?q=Abuja,Nigeria&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Magnesia Cakes Location - Abuja"></iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>MAGNESIA CAKES 🎂</h3>
+        <p>Premuim Cakes baked with love for our esteemed cake lovers, RB's, LT's & SL's  in Abuja.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#">Home</a>
+        <a href="#shop">All Cakes</a>
+        <a href="#shop">Birthday Cakes</a>
+        <a href="#shop">Desserts</a>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>📍 Abuja, Nigeria</p>
+        <p>📞 0703 318 9863</p>
+        <p>💬 WhatsApp Us Anytime</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Magnesia Cakes. All Rights Reserved. Made with ❤️ in Abuja.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
