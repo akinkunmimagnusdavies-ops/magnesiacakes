@@ -1,11 +1,15 @@
-function toggleMenu(){ document.querySelector('.nav-links').classList.toggle('show'); }
+function toggleMenu(){
+  const links = document.querySelector('.nav-links');
+  if(links) links.classList.toggle('show');
+}
 
 // Get ID from URL: product.html?id=1
 const params = new URLSearchParams(window.location.search);
 const productId = parseInt(params.get('id'));
 
 let cart = JSON.parse(localStorage.getItem('magnesiaCart')) || [];
-document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.qty,0);
+const cartCountEl = document.getElementById('cartCount');
+if(cartCountEl) cartCountEl.innerText = cart.reduce((s,i)=>s+i.qty,0);
 
 fetch('products.json')
   .then(r => r.json())
@@ -48,7 +52,6 @@ fetch('products.json')
       </div>
     `;
 
-    // WhatsApp direct order
     const waText = `Hi Magnesia Cakes, I want to order:\n- ${p.name} x1\nPrice: ₦${p.price.toLocaleString()}`;
     document.getElementById('buyNowWA').href = `https://wa.me/2349156002887?text=${encodeURIComponent(waText)}`;
 
@@ -63,12 +66,22 @@ function changeDetailQty(delta){
 
 function addDetailToCart(){
   const p = window.currentProduct;
+  if(!p) return;
   const qty = window.detailQty || 1;
   const found = cart.find(c => c.id == p.id);
   if(found) found.qty += qty;
   else cart.push({id:p.id, name:p.name, price:p.price, qty:qty});
   localStorage.setItem('magnesiaCart', JSON.stringify(cart));
-  document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.qty,0);
-  alert(`${p.name} x${qty} added to cart!`);
-  window.location.href = 'index.html#cartBox';
+  if(cartCountEl) cartCountEl.innerText = cart.reduce((s,i)=>s+i.qty,0);
+
+  // No alert - just change button
+  const btn = document.querySelector('.big-atc');
+  if(btn){
+    btn.innerText = "Added to Cart ✓";
+    btn.style.background = "#25D366";
+    setTimeout(() => {
+      btn.innerText = "Add to Cart 🛒";
+      btn.style.background = "";
+    }, 1200);
+  }
 }

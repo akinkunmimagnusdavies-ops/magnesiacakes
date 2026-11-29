@@ -49,7 +49,6 @@ if(counter){
 let allProducts = [];
 let currentFilter = 'all';
 
-// THIS IS THE ONLY cardHTML - DO NOT DUPLICATE IT
 function cardHTML(p){
   return `
   <div class="card" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">
@@ -63,7 +62,7 @@ function cardHTML(p){
         <p class="view-details">View Details →</p>
       </div>
     </a>
-    <button class="ATC" onclick="addToCart(${p.id})">Add to Cart</button>
+    <button class="ATC" onclick="addToCart(${p.id}, this)">Add to Cart</button>
   </div>`;
 }
 
@@ -129,14 +128,26 @@ const cartItemsDiv = document.getElementById('cartItems');
 const cartTotalSpan = document.getElementById('cartTotal');
 const checkoutWA = document.getElementById('checkoutWA');
 
-function addToCart(id){
+function addToCart(id, btn){
   const p = allProducts.find(x => x.id == id);
   if(!p) return;
   const found = cart.find(c => c.id == id);
   if(found) found.qty++;
   else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
   updateCartUI();
-  alert(p.name + ' added to cart!');
+
+  // No alert popup - just change button to Added to Cart ✓
+  if(btn){
+    const originalText = btn.innerText;
+    btn.innerText = "Added to Cart ✓";
+    btn.style.background = "#25D366";
+    btn.style.color = "#fff";
+    setTimeout(() => {
+      btn.innerText = originalText;
+      btn.style.background = "";
+      btn.style.color = "";
+    }, 1200);
+  }
 }
 
 function changeQty(id, delta){
@@ -203,3 +214,4 @@ fetch('products.json')
     console.log('products.json not found', err);
     updateCartUI();
   });
+
