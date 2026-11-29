@@ -148,7 +148,7 @@ footer{ background: #460012; color:#fff; padding:40px 5% 20px; }
 @media (max-width: 768px) {
   header { padding: 10px 14px; }
   .head-logo img { width: 70px; height: 70px; }
-  .biz-name{ font-size: 22px; text-align: center; animation: appear 1s ease-out forwards; }
+  .biz-name{ font-size: 28px; text-align: center; animation: appear 1s ease-out forwards; }
   @keyframes appear{ from{ opacity:0; transform:translateY(20px);} to{ opacity:1; transform:translateY(0);} }
   .nav-links { display: none; position: absolute; top: 70px; right: 12px; left: 12px; background: #fff; flex-direction: column; gap: 0; padding: 10px 0; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
   .nav-links.show { display: flex; }
@@ -167,5 +167,5 @@ footer{ background: #460012; color:#fff; padding:40px 5% 20px; }
 @media (max-width: 380px) {
   .search-bar.open { width: 110px; }
   nav { gap: 10px; }
-  .biz-name{font-size: 22px;}
+  .biz-name{font-size: 28px;}
 }
