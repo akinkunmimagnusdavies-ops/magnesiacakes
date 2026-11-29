@@ -34,7 +34,22 @@ span,.orange{color: rgb(160, 105, 3);}
 nav { display: flex; align-items: center; gap: 20px; }
 .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
 .nav-links li a { text-decoration: none; color: #333; font-weight: 600; font-size: 15px; white-space: nowrap; padding: 6px 2px; border-bottom: 2px solid transparent; transition: 0.2s; }
-.nav-links li a:hover { color: var(--RED); border-bottom: 2px solid var(--RED); }
+
+.nav-links li::after{
+  content: '';
+  width: 0%;
+  height: 2px;
+  background: #f44336;
+  display: block;
+  margin: auto;
+  transition: 0.5s;
+}
+
+.nav-links li:hover::after{
+  width: 100%;
+}
+
+/* .nav-links li a:hover { color: var(--RED); border-bottom: 2px solid var(--RED); } */
 
 /* ===== SEARCH ===== */
 .search-wrap { display: flex; align-items: center; flex-direction: row-reverse; gap: 8px; }
