@@ -2,7 +2,7 @@
 :root{
   --TXTCLR: #333;
   --YELLOW: #ffcc00;
-  --RED: #e63946;
+  --RED: #800020;
   --PADD: 12px 5%;
 }
 
@@ -51,10 +51,10 @@ nav { display: flex; align-items: center; gap: 20px; }
 /* ===== STATEMENTS ===== */
 .statements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1100px; margin: 30px auto; padding: 0 16px; text-align: center; }
 .statement-content { background: #fff; padding: 20px 14px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
-.statements h2 { font-size: 20px; color: var(--RED); margin-bottom: 8px; }
-.statements p { font-weight: 500; color: #555; font-size: 14px; line-height: 1.5; }
+.statements h2 { font-size: 20px; color: #800020; margin-bottom: 8px; }
+.statements p { font-weight: 500; color: #800020; font-size: 14px; line-height: 1.5; }
 .client-anime { grid-column: span 3; margin-top: 10px; }
-.client-anime h1 { color: var(--RED); font-size: 36px; }
+.client-anime h1 { color: #800020; font-size: 36px; }
 .client-anime h4 { color: #333; }
 
 /* ===== BEST SELLERS SLIDER ===== */
@@ -109,7 +109,7 @@ nav { display: flex; align-items: center; gap: 20px; }
 .card img{ width:100%; height:160px; object-fit:cover; }
 .card-body{ padding:10px; flex:1; }
 .card p{ margin:3px 0; font-size:13px; }
-.ATC{ background: var(--YELLOW); text-align:center; border-radius:0 0 12px 12px; padding:10px; cursor:pointer; font-weight:800; font-size:12px; border:none; width:100%; }
+.ATC{ background: var(--RED); text-align:center; border-radius:0 0 12px 12px; padding:10px; cursor:pointer; font-weight:800; font-size:12px; border:none; width:100%; }
 .slash{ text-decoration: line-through; color:#888; }
 
 /* ===== CART ===== */
