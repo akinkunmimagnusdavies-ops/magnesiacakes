@@ -226,7 +226,7 @@ function updateCartUI(){
 
   if(checkoutWA){
     const waText = `Hi Magnesia Cakes, I am placing an order for:\n${cart.map(c => `- ${c.name} x${c.qty}`).join('\n')}\nTotal: ₦${total.toLocaleString()}`;
-    checkoutWA.href = `https://wa.me/2349156002887?text=${encodeURIComponent(waText)}`;
+    checkoutWA.href = `https://wa.me/2347033189863?text=${encodeURIComponent(waText)}`;
   }
 }
 
