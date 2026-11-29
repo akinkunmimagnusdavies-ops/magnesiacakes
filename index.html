@@ -62,86 +62,44 @@
       <h4>Successful Deliveries</h4>
     </div>
   </div>
-
-  <section id="shop">
-    <h2>Our Cakes</h2>
-    <p class="best">Best Sellers</p>
-    <div class="grid">
-      <div class="card" data-id="1" data-name="Father Shugar's Pinky Cake" data-price="25500">
-        <img src="images/c-1.jpg" alt="Father Shugar's Pinky Cake">
-        <div class="card-body">
-          <p><b>Father Shugar's Pinky Cake</b></p>
-          <p><small>Color: Gold/Pink</small></p>
-          <p><small>Price: <span class="slash">₦28,500</span></small></p>
-          <p><small>Now ₦25,500</small></p>
-        </div>
-        <button class="ATC">Add to Cart</button>
-      </div>
-
-      <div class="card" data-id="2" data-name="Luxury Nyben Cake" data-price="25500">
-        <img src="images/c-2.jpg" alt="Luxury Nyben Cake">
-        <div class="card-body">
-          <p><b>Luxury Nyben Cake</b></p>
-          <p><small>Color: Black</small></p>
-          <p><small>Price: <span class="slash">₦28,000</span></small></p>
-          <p><small>Now ₦25,500</small></p>
-        </div>
-        <button class="ATC">Add to Cart</button>
-      </div>
-
-      <div class="card" data-id="3" data-name="Coin Berry Cake" data-price="25500">
-        <img src="images/c-3.jpg" alt="Coin Berry Cake">
-        <div class="card-body">
-          <p><b>Coin Berry Cake</b></p>
-          <p><small>Color: Various</small></p>
-          <p><small>Price: <span class="slash">₦26,800</span></small></p>
-          <p><small>Now ₦25,500</small></p>
-        </div>
-        <button class="ATC">Add to Cart</button>
-      </div>
-
-      <div class="card" data-id="4" data-name="Cake for the Wifey" data-price="25500">
-        <img src="images/c-4.jpg" alt="Cake for the Wifey">
-        <div class="card-body">
-          <p><b>Cake for the Wifey</b></p>
-          <p><small>Color: Blue, Red & Gold</small></p>
-          <p><small>Price: <span class="slash">₦28,000</span></small></p>
-          <p><small>Now ₦25,500</small></p>
-        </div>
-        <button class="ATC">Add to Cart</button>
-      </div>
-
-      <div class="card" data-id="5" data-name="Cake for the Hubby" data-price="25500">
-        <img src="images/c-5.jpg" alt="Cake for the Hubby">
-        <div class="card-body">
-          <p><b>Cake for the Hubby</b></p>
-          <p><small>Color: Blue, Red & Navy blue</small></p>
-          <p><small>Price: <span class="slash">₦28,000</span></small></p>
-          <p><small>Now ₦25,500</small></p>
-        </div>
-        <button class="ATC">Add to Cart</button>
-      </div>
-
-      <div class="card" data-id="6" data-name="Ayomide's Special" data-price="25500">
-        <img src="images/cake-9.jpg" alt="Ayomide's Special">
-        <div class="card-body">
-          <p><b>Ayomide's Special</b></p>
-          <p><small>Color: White & Black</small></p>
-          <p><small>Price: <span class="slash">₦28,000</span></small></p>
-          <p><small>Now ₦25,500</small></p>
-        </div>
-        <button class="ATC">Add to Cart</button>
-      </div>
+<!-- BEST SELLERS SLIDER -->
+<section id="bestSellers">
+  <div class="section-head">
+    <h2>🔥 Best Sellers</h2>
+    <div class="slider-btns">
+      <button id="prevBtn">←</button>
+      <button id="nextBtn">→</button>
     </div>
+  </div>
+  <div class="slider-wrap">
+    <div class="slider-track" id="bestSlider"></div>
+  </div>
+</section>
 
-    <!-- Cart Display -->
-    <div id="cartBox">
-      <h3>Your Cart</h3>
-      <div id="cartItems"></div>
-      <p><b>Total: ₦<span id="cartTotal">0</span></b></p>
+<!-- SHOP WITH CATEGORIES -->
+<section id="shop">
+  <h2>Our Cakes</h2>
+  <div class="category-tabs">
+    <button class="cat-btn active" data-filter="all">All</button>
+    <button class="cat-btn" data-filter="cakes">Cakes</button>
+    <button class="cat-btn" data-filter="anniversary">Anniversary Cakes</button>
+    <button class="cat-btn" data-filter="best-sellers">Best Sellers</button>
+    <button class="cat-btn" data-filter="desserts">Desserts</button>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+
+  <!-- Cart Display -->
+  <div id="cartBox">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <p><b>Total: ₦<span id="cartTotal">0</span></b></p>
+    <div class="cart-actions">
+      <button id="clearCartBtn">Clear Cart</button>
       <a id="checkoutWA" href="#" target="_blank">Checkout on WhatsApp</a>
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- Google Map -->
   <section class="map-section">

@@ -1,62 +1,127 @@
 // --- Search & Menu ---
-function toggleSearch() {
+function toggleSearch(){
   const bar = document.getElementById('searchBar');
+  if(!bar) return;
   bar.classList.toggle('open');
-  if (bar.classList.contains('open')) bar.focus();
+  if(bar.classList.contains('open')) bar.focus();
 }
 
-function toggleMenu() {
-  document.querySelector('.nav-links').classList.toggle('show');
+function toggleMenu(){
+  const links = document.querySelector('.nav-links');
+  if(links) links.classList.toggle('show');
 }
 
 document.addEventListener('click', (e) => {
   const wrap = document.querySelector('.search-wrap');
-  if (wrap && !wrap.contains(e.target)) {
-    document.getElementById('searchBar').classList.remove('open');
+  const bar = document.getElementById('searchBar');
+  if(wrap && bar && !wrap.contains(e.target)){
+    bar.classList.remove('open');
   }
 });
 
 // --- Counter ---
 const counter = document.getElementById('counter');
-const target = 101231;
-const duration = 2500;
-let hasCounted = false;
-
-function startCount() {
-  const startTime = performance.now();
-  function animateCount(now) {
-    const progress = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    counter.textContent = Math.floor(eased * target).toLocaleString();
-    if (progress < 1) requestAnimationFrame(animateCount);
+if(counter){
+  let hasCounted = false;
+  const target = 101231;
+  const duration = 2500;
+  function startCount(){
+    const start = performance.now();
+    function animate(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      counter.textContent = Math.floor(eased * target).toLocaleString();
+      if(p < 1) requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
   }
-  requestAnimationFrame(animateCount);
-}
-
-if (counter) {
-  const observer = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !hasCounted) {
+  const obs = new IntersectionObserver((entries) => {
+    if(entries[0].isIntersecting && !hasCounted){
       hasCounted = true;
       startCount();
-      observer.unobserve(counter);
+      obs.unobserve(counter);
     }
   }, { threshold: 0.5 });
-  observer.observe(counter);
+  obs.observe(counter);
 }
 
-// --- Search Filter for Cakes ---
+// --- PRODUCTS ---
+let allProducts = [];
+let currentFilter = 'all';
+
+// THIS IS THE ONLY cardHTML - DO NOT DUPLICATE IT
+function cardHTML(p){
+  return `
+  <div class="card" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">
+    <a href="product.html?id=${p.id}" class="card-link">
+      <img src="${p.image}" alt="${p.name}">
+      <div class="card-body">
+        <p><b>${p.name}</b></p>
+        <p><small>Color: ${p.color}</small></p>
+        <p><small>Price: <span class="slash">₦${p.oldPrice.toLocaleString()}</span></small></p>
+        <p><small>Now ₦${p.price.toLocaleString()}</small></p>
+        <p class="view-details">View Details →</p>
+      </div>
+    </a>
+    <button class="ATC" onclick="addToCart(${p.id})">Add to Cart</button>
+  </div>`;
+}
+
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  if(!grid) return;
+  const filtered = currentFilter === 'all' ? allProducts : allProducts.filter(p => p.category === currentFilter);
+  if(filtered.length === 0){
+    grid.innerHTML = `<p style="text-align:center; padding:20px;">No cakes in this category yet.</p>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(cardHTML).join('');
+}
+
+function renderBestSellers(){
+  const track = document.getElementById('bestSlider');
+  if(!track) return;
+  const best = allProducts.filter(p => p.category === 'best-sellers');
+  track.innerHTML = best.map(cardHTML).join('');
+}
+
+// Slider Arrows
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+if(prevBtn){
+  prevBtn.addEventListener('click', () => {
+    document.getElementById('bestSlider').scrollBy({ left: -240, behavior: 'smooth' });
+  });
+}
+if(nextBtn){
+  nextBtn.addEventListener('click', () => {
+    document.getElementById('bestSlider').scrollBy({ left: 240, behavior: 'smooth' });
+  });
+}
+
+// Category Tabs
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderProducts();
+  });
+});
+
+// Search Filter
 const searchBar = document.getElementById('searchBar');
-if (searchBar) {
+if(searchBar){
   searchBar.addEventListener('input', () => {
-    const query = searchBar.value.toLowerCase().trim();
-    document.querySelectorAll('.card').forEach(card => {
+    const q = searchBar.value.toLowerCase().trim();
+    document.querySelectorAll('#productGrid .card').forEach(card => {
       const name = card.dataset.name.toLowerCase();
-      card.style.display = name.includes(query) ? 'flex' : 'none';
+      card.style.display = name.includes(q) ? 'flex' : 'none';
     });
   });
 }
 
-// --- Magnesia Cakes Cart ---
+// --- CART ---
 let cart = JSON.parse(localStorage.getItem('magnesiaCart')) || [];
 const cartCount = document.getElementById('cartCount');
 const cartBox = document.getElementById('cartBox');
@@ -64,48 +129,77 @@ const cartItemsDiv = document.getElementById('cartItems');
 const cartTotalSpan = document.getElementById('cartTotal');
 const checkoutWA = document.getElementById('checkoutWA');
 
-function updateCartUI() {
-  localStorage.setItem('magnesiaCart', JSON.stringify(cart));
-  const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-  cartCount.innerText = totalQty;
-
-  if (cart.length === 0) {
-    cartBox.style.display = 'none';
-    cartItemsDiv.innerHTML = '';
-    cartTotalSpan.innerText = '0';
-    return;
-  }
-
-  cartBox.style.display = 'block';
-  cartItemsDiv.innerHTML = cart.map(c =>
-    `${c.name} x${c.qty} = ₦${(c.price * c.qty).toLocaleString()} <button class="remove-btn" onclick="removeFromCart(${c.id})">Remove</button>`
-  ).join('<br>');
-
-  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-  cartTotalSpan.innerText = total.toLocaleString();
-
-  const waText = `Hi Magnesia Cakes, I am placing an order for:\n${cart.map(c => `- ${c.name} x${c.qty}`).join('\n')}\nTotal: ₦${total.toLocaleString()}`;
-  checkoutWA.href = `https://wa.me/2347033189863?text=${encodeURIComponent(waText)}`;
+function addToCart(id){
+  const p = allProducts.find(x => x.id == id);
+  if(!p) return;
+  const found = cart.find(c => c.id == id);
+  if(found) found.qty++;
+  else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+  updateCartUI();
+  alert(p.name + ' added to cart!');
 }
 
-function removeFromCart(id) {
+function changeQty(id, delta){
+  const item = cart.find(c => c.id == id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) cart = cart.filter(c => c.id != id);
+  updateCartUI();
+}
+
+function removeFromCart(id){
   cart = cart.filter(c => c.id != id);
   updateCartUI();
 }
 
-document.querySelectorAll('.card').forEach(card => {
-  const btn = card.querySelector('.ATC');
-  btn.addEventListener('click', () => {
-    const id = card.dataset.id;
-    const name = card.dataset.name;
-    const price = parseInt(card.dataset.price);
-    const found = cart.find(c => c.id == id);
-    if (found) found.qty++;
-    else cart.push({ id, name, price, qty: 1 });
-    btn.innerText = "Added ✓";
-    setTimeout(() => btn.innerText = "Add to Cart", 1000);
+const clearBtn = document.getElementById('clearCartBtn');
+if(clearBtn){
+  clearBtn.addEventListener('click', () => { cart = []; updateCartUI(); });
+}
+
+function updateCartUI(){
+  if(!cartBox) return;
+  localStorage.setItem('magnesiaCart', JSON.stringify(cart));
+  if(cartCount) cartCount.innerText = cart.reduce((s,i) => s + i.qty, 0);
+
+  if(cart.length === 0){
+    cartBox.style.display = 'none';
+    if(cartItemsDiv) cartItemsDiv.innerHTML = '';
+    if(cartTotalSpan) cartTotalSpan.innerText = '0';
+    return;
+  }
+
+  cartBox.style.display = 'block';
+  cartItemsDiv.innerHTML = cart.map(c => `
+    <div class="cart-row">
+      <span>${c.name} - ₦${(c.price * c.qty).toLocaleString()}</span>
+      <span>
+        <button class="qty-btn" onclick="changeQty(${c.id}, -1)">-</button>
+        <b style="margin:0 6px">${c.qty}</b>
+        <button class="qty-btn" onclick="changeQty(${c.id}, 1)">+</button>
+        <button class="remove-btn" onclick="removeFromCart(${c.id})">Remove</button>
+      </span>
+    </div>`).join('');
+
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  if(cartTotalSpan) cartTotalSpan.innerText = total.toLocaleString();
+
+  if(checkoutWA){
+    const waText = `Hi Magnesia Cakes, I am placing an order for:\n${cart.map(c => `- ${c.name} x${c.qty}`).join('\n')}\nTotal: ₦${total.toLocaleString()}`;
+    checkoutWA.href = `https://wa.me/2349156002887?text=${encodeURIComponent(waText)}`;
+  }
+}
+
+// Load Products
+fetch('products.json')
+  .then(r => r.json())
+  .then(data => {
+    allProducts = data;
+    renderBestSellers();
+    renderProducts();
+    updateCartUI();
+  })
+  .catch(err => {
+    console.log('products.json not found', err);
     updateCartUI();
   });
-});
-
-updateCartUI();

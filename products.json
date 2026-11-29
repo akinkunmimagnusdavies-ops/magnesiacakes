@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "name": "Rose Garden Cake",
+    "category": "best-sellers",
+    "color": "White",
+    "price": 25500,
+    "oldPrice": 28500,
+    "image": "images/rosegarden.jpg",
+    "description": "Soft, romantic and too pretty to cut! Our Rose Garden Cake is baked with love, layered with creamy goodness and finished with elegant roses. Perfect for birthdays, proposals and sweet surprises.",
+    "details": ["Size: 11 Inches", "Flavour: Vanilla + Strawberry", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 2,
+    "name": "Choco Cherry Royal",
+    "category": "best-sellers",
+    "color": "Chocolate Brown",
+    "price": 25500,
+    "oldPrice": 28000,
+    "image": "images/chococherry.jpg",
+    "description": "Chocolate lovers, this one is for you! Rich chocolate layers with a sweet cherry twist that melts in your mouth. One slice is never enough — you will ask for more.",
+    "details": ["Size: 11 Inches", "Serves: 10-20 People", "Flavour: Chocolate", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 3,
+    "name": "Kings of the Home",
+    "category": "best-sellers",
+    "color": "White",
+    "price": 25500,
+    "oldPrice": 29000,
+    "image": "images/king.jpg",
+    "description": "Fit for a King! Bold, royal and unforgettable. The King Cake is made for men who deserve to be celebrated in grand style. Big taste, big presence, big love.",
+    "details": ["Size: 11 Inches", "Serves: 10-20 People", "Flavour: Vanilla + Red Velvet", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 4,
+    "name": "Best Wife Cake",
+    "category": "best-sellers",
+    "color": "White",
+    "price": 25500,
+    "oldPrice": 29000,
+    "image": "images/queen.jpg",
+    "description": "Every Queen deserves a cake as beautiful as she is. Soft, classy and dripping with elegance. Order this for that special woman and watch her smile.",
+    "details": ["Size: 11 Inches", "Serves: 10-20 People", "Flavour: Vanilla + Red Velvet", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 5,
+    "name": "Locked In Love",
+    "category": "best-sellers",
+    "color": "White",
+    "price": 25500,
+    "oldPrice": 28000,
+    "image": "images/locked.jpg",
+    "description": "Locked in love, sealed with sweetness! This cake is the perfect way to say 'you have my heart'. Ideal for anniversaries, proposals and romantic celebrations.",
+    "details": ["Size: 11 Inches", "Serves: 10-20 People", "Flavour: Vanilla + Red Velvet", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 6,
+    "name": "Red Velvet Special",
+    "category": "best-sellers",
+    "color": "Deep Red & Cream",
+    "price": 25500,
+    "oldPrice": 28500,
+    "image": "images/redvspecial.jpg",
+    "description": "Our best-selling Red Velvet Special! Moist, velvety and rich with creamy frosting. This is the cake everybody in Abuja is talking about. Taste it and you will understand why.",
+    "details": ["Size: 11 Inches", "Serves: 10-20 People", "Flavour: Classic Red Velvet", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 7,
+    "name": "Red Velvet Whipped Cream Cake",
+    "category": "best-sellers",
+    "color": "Red & White Whipped Cream",
+    "price": 25500,
+    "oldPrice": 27500,
+    "image": "images/redvwhipped.jpg",
+    "description": "Light, fluffy and dangerously delicious! Our Red Velvet Whipped Cake is whipped to perfection — soft cream, soft cake, pure happiness in every bite.",
+    "details": ["Size: 11 Inches", "Serves: 10-20 People", "Flavour: Red Velvet + Whipped Cream", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  { "id": 7, "name": "Chocolate Dream Cake", "category": "cakes", "color": "Chocolate Brown", "price": 25500, "oldPrice": 29000, "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" },
+  { "id": 8, "name": "Vanilla Bliss Cake", "category": "cakes", "color": "White & Cream", "price": 25500, "oldPrice": 27500, "image": "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=600&q=80" },
+  { "id": 9, "name": "Strawberry Cupcake Box", "category": "desserts", "color": "Pink", "price": 15000, "oldPrice": 18000, "image": "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" },
+  { "id": 10, "name": "Choco Dessert Jar", "category": "desserts", "color": "Chocolate", "price": 12000, "oldPrice": 15000, "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" },
+  { "id": 11, "name": "Anniversary Love Cake", "category": "anniversary", "color": "Red & White", "price": 30000, "oldPrice": 35000, "image": "https://images.unsplash.com/photo-1588195538326-2e20e16e7d0a?w=600&q=80" },
+  { "id": 12, "name": "Golden Celebration Cake", "category": "best-sellers", "color": "Gold", "price": 28000, "oldPrice": 32000, "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" }
+]
+
