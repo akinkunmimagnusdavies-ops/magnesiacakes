@@ -13,7 +13,7 @@ body { font-family: Arial, Helvetica, sans-serif; background: #fffaf5; overflow-
 
 /* ===== HEADER ===== */
 header { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
-.head-logo img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.head-logo img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; }
 .biz-name{ font-size: 22px; color: #af9502; }
 .comic-relief-regular {
   font-family: "Comic Relief", system-ui;
@@ -21,14 +21,14 @@ header { display: flex; align-items: center; justify-content: space-between; pad
   font-style: normal;
 }
 
-.biz-name h2{ font-size: inherit; }
-span,.red{color: red;}
+.biz-name h2{ font-size: inherit; color:#460012 }
+/* span,.red{color: red;}
 span,.blue{color: blue;}
 span,.yellow{color: var(--YELLOW);}
 span,.purple{color: purple;}
 span,.pink{color: rgb(226, 11, 47);}
 span,.orange{color: rgb(160, 105, 3);}
-
+ */
 
 
 /* ===== NAV ===== */
@@ -136,7 +136,7 @@ nav { display: flex; align-items: center; gap: 20px; }
 .map-wrap iframe{ width:100%; height:320px; border:0; display:block; }
 
 /* ===== FOOTER ===== */
-footer{ background:var(--RED); color:#fff; padding:40px 5% 20px; }
+footer{ background: #460012; color:#fff; padding:40px 5% 20px; }
 .footer-grid{ max-width:1100px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; }
 .footer-grid h3{ color:#ffcc00; margin-bottom:10px; }
 .footer-grid h4{ margin-bottom:10px; color:#ffcc00; }
