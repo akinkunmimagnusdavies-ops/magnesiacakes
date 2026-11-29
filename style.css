@@ -17,11 +17,11 @@ header { display: flex; align-items: center; justify-content: space-between; pad
 .biz-name{ font-size: 22px; color: #af9502; }
 .comic-relief-regular {
   font-family: "Comic Relief", system-ui;
-  font-weight: 400;
+  font-weight: 700;
   font-style: normal;
 }
 
-.biz-name h2{ font-size: inherit; color:#460012 }
+.biz-name h2{ font-size: inherit; color:gold }
 /* span,.red{color: red;}
 span,.blue{color: blue;}
 span,.yellow{color: var(--YELLOW);}
