@@ -13,6 +13,14 @@ header { display: flex; align-items: center; justify-content: space-between; pad
 .head-logo img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
 .biz-name{ font-size: 22px; color: #af9502; }
 .biz-name h2{ font-size: inherit; }
+span,.red{color: red;}
+span,.blue{color: blue;}
+span,.yellow{color: var(--YELLOW);}
+span,.purple{color: purple;}
+span,.pink{color: rgb(226, 11, 47);}
+span,.orange{color: rgb(160, 105, 3);}
+
+
 
 /* ===== NAV ===== */
 nav { display: flex; align-items: center; gap: 20px; }
