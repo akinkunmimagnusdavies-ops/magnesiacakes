@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Magnesia Cakes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Baloo+2:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +13,6 @@
       <img src="images/logo.jpg" alt="Magnesia Cakes Logo">
     </div>
 
-   <!--  <div class="biz-name titan-one-regular"><h2>MAGNESIA CAKES</h2></div> -->
     <div class="biz-name titan-one-regular"><h2><span class="red">MA</span><span class="blue">GN</span><span class="yellow">ES</span><span class="purple">IA</span> <span class="pink">CAK</span><span class="orange">ES</span> </h2></div>
 
     <nav>
@@ -24,10 +24,11 @@
       </div>
 
       <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#shop">All Cakes</a></li>
-        <li><a href="#shop">Birthday Cakes</a></li>
-        <li><a href="#shop">Desserts</a></li>
+        <li><a href="#" data-nav-filter="home">Home</a></li>
+        <li><a href="#shop" data-nav-filter="best-sellers">Best Sellers</a></li>
+        <li><a href="#shop" data-nav-filter="special-cakes">Special Cakes</a></li>
+        <li><a href="#shop" data-nav-filter="desserts">Dessert</a></li>
+        <li><a href="#shop" data-nav-filter="all">All</a></li>
         <li><a href="#cartBox" class="cart-icon">🛒 <span id="cartCount">0</span></a></li>
       </ul>
 
@@ -63,6 +64,7 @@
       <h4>Successful Deliveries</h4>
     </div>
   </div>
+
 <!-- BEST SELLERS SLIDER -->
 <section id="bestSellers">
   <div class="section-head">
@@ -82,10 +84,9 @@
   <h2>Our Cakes</h2>
   <div class="category-tabs">
     <button class="cat-btn active" data-filter="all">All</button>
-    <button class="cat-btn" data-filter="cakes">Cakes</button>
-    <button class="cat-btn" data-filter="anniversary">Anniversary Cakes</button>
     <button class="cat-btn" data-filter="best-sellers">Best Sellers</button>
-    <button class="cat-btn" data-filter="desserts">Desserts</button>
+    <button class="cat-btn" data-filter="special-cakes">Special Cakes</button>
+    <button class="cat-btn" data-filter="desserts">Dessert</button>
   </div>
 
   <div class="grid" id="productGrid"></div>
@@ -120,10 +121,11 @@
       </div>
       <div>
         <h4>Quick Links</h4>
-        <a href="#">Home</a>
-        <a href="#shop">All Cakes</a>
-        <a href="#shop">Birthday Cakes</a>
-        <a href="#shop">Desserts</a>
+        <a href="#" data-nav-filter="home">Home</a>
+        <a href="#shop" data-nav-filter="best-sellers">Best Sellers</a>
+        <a href="#shop" data-nav-filter="special-cakes">Special Cakes</a>
+        <a href="#shop" data-nav-filter="desserts">Dessert</a>
+        <a href="#shop" data-nav-filter="all">All</a>
       </div>
       <div>
         <h4>Contact Us</h4>

@@ -11,6 +11,11 @@ function toggleMenu(){
   if(links) links.classList.toggle('show');
 }
 
+function closeMenu(){
+  const links = document.querySelector('.nav-links');
+  if(links) links.classList.remove('show');
+}
+
 document.addEventListener('click', (e) => {
   const wrap = document.querySelector('.search-wrap');
   const bar = document.getElementById('searchBar');
@@ -66,6 +71,14 @@ function cardHTML(p){
   </div>`;
 }
 
+function setFilter(filter){
+  currentFilter = filter;
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+  renderProducts();
+}
+
 function renderProducts(){
   const grid = document.getElementById('productGrid');
   if(!grid) return;
@@ -100,11 +113,28 @@ if(nextBtn){
 
 // Category Tabs
 document.querySelectorAll('.cat-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentFilter = btn.dataset.filter;
-    renderProducts();
+  btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+});
+
+// NAV LINKS - Close menu on EVERY nav click, including Cart
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    closeMenu();
+  });
+});
+
+// NAV FILTERS - Home / Best Sellers / Special Cakes / Dessert / All
+document.querySelectorAll('[data-nav-filter]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const filter = link.dataset.navFilter;
+    if(filter === 'home'){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setFilter('all');
+      closeMenu();
+      return;
+    }
+    setFilter(filter);
+    closeMenu();
   });
 });
 
@@ -136,7 +166,6 @@ function addToCart(id, btn){
   else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
   updateCartUI();
 
-  // No alert popup - just change button to Added to Cart ✓
   if(btn){
     const originalText = btn.innerText;
     btn.innerText = "Added to Cart ✓";
@@ -214,4 +243,3 @@ fetch('products.json')
     console.log('products.json not found', err);
     updateCartUI();
   });
-
