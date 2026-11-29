@@ -76,11 +76,10 @@
     "description": "Light, fluffy and dangerously delicious! Our Red Velvet Whipped Cake is whipped to perfection — soft cream, soft cake, pure happiness in every bite.",
     "details": ["Size: 11 Inches", "Serves: 10-20 People", "Flavour: Red Velvet + Whipped Cream", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
-  { "id": 7, "name": "Chocolate Dream Cake", "category": "cakes", "color": "Chocolate Brown", "price": 25500, "oldPrice": 29000, "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" },
   { "id": 8, "name": "Vanilla Bliss Cake", "category": "cakes", "color": "White & Cream", "price": 25500, "oldPrice": 27500, "image": "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=600&q=80" },
   { "id": 9, "name": "Strawberry Cupcake Box", "category": "desserts", "color": "Pink", "price": 15000, "oldPrice": 18000, "image": "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" },
   { "id": 10, "name": "Choco Dessert Jar", "category": "desserts", "color": "Chocolate", "price": 12000, "oldPrice": 15000, "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" },
   { "id": 11, "name": "Anniversary Love Cake", "category": "anniversary", "color": "Red & White", "price": 30000, "oldPrice": 35000, "image": "https://images.unsplash.com/photo-1588195538326-2e20e16e7d0a?w=600&q=80" },
-  { "id": 12, "name": "Golden Celebration Cake", "category": "best-sellers", "color": "Gold", "price": 28000, "oldPrice": 32000, "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" }
+  { "id": 12, "name": "Golden Celebration Cake", "category": "desserts", "color": "Gold", "price": 28000, "oldPrice": 32000, "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" }
 ]
 
