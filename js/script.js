@@ -1,47 +1,46 @@
-// --- Search & Menu ---
-function toggleSearch(){
-  const bar = document.getElementById('searchBar');
-  if(!bar) return;
+function toggleSearch() {
+  var bar = document.getElementById('searchBar');
+  if (!bar) return;
   bar.classList.toggle('open');
-  if(bar.classList.contains('open')) bar.focus();
+  if (bar.classList.contains('open')) bar.focus();
 }
 
-function toggleMenu(){
-  const links = document.querySelector('.nav-links');
-  if(links) links.classList.toggle('show');
+function toggleMenu() {
+  var links = document.querySelector('.nav-links');
+  if (links) links.classList.toggle('show');
 }
 
-function closeMenu(){
-  const links = document.querySelector('.nav-links');
-  if(links) links.classList.remove('show');
+function closeMenu() {
+  var links = document.querySelector('.nav-links');
+  if (links) links.classList.remove('show');
 }
 
-document.addEventListener('click', (e) => {
-  const wrap = document.querySelector('.search-wrap');
-  const bar = document.getElementById('searchBar');
-  if(wrap && bar && !wrap.contains(e.target)){
+document.addEventListener('click', function (e) {
+  var wrap = document.querySelector('.search-wrap');
+  var bar = document.getElementById('searchBar');
+  if (wrap && bar && !wrap.contains(e.target)) {
     bar.classList.remove('open');
   }
 });
 
 // --- Counter ---
-const counter = document.getElementById('counter');
-if(counter){
-  let hasCounted = false;
-  const target = 101231;
-  const duration = 2500;
-  function startCount(){
-    const start = performance.now();
-    function animate(now){
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
+var counter = document.getElementById('counter');
+if (counter) {
+  var hasCounted = false;
+  var target = 101231;
+  var duration = 2500;
+  function startCount() {
+    var start = performance.now();
+    function animate(now) {
+      var p = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
       counter.textContent = Math.floor(eased * target).toLocaleString();
-      if(p < 1) requestAnimationFrame(animate);
+      if (p < 1) requestAnimationFrame(animate);
     }
     requestAnimationFrame(animate);
   }
-  const obs = new IntersectionObserver((entries) => {
-    if(entries[0].isIntersecting && !hasCounted){
+  var obs = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting && !hasCounted) {
       hasCounted = true;
       startCount();
       obs.unobserve(counter);
@@ -51,83 +50,76 @@ if(counter){
 }
 
 // --- PRODUCTS ---
-let allProducts = [];
-let currentFilter = 'all';
+var allProducts = [];
+var currentFilter = 'all';
 
-function cardHTML(p){
-  return `
-  <div class="card" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">
-    <a href="product.html?id=${p.id}" class="card-link">
-      <img src="${p.image}" alt="${p.name}">
-      <div class="card-body">
-        <p><b>${p.name}</b></p>
-        <p><small>Color: ${p.color}</small></p>
-        <p><small>Price: <span class="slash">₦${p.oldPrice.toLocaleString()}</span></small></p>
-        <p><small>Now ₦${p.price.toLocaleString()}</small></p>
-        <p class="view-details">View Details →</p>
-      </div>
-    </a>
-    <button class="ATC" onclick="addToCart(${p.id}, this)">Add to Cart</button>
-  </div>`;
+function cardHTML(p) {
+  return '<div class="card" data-id="' + p.id + '" data-name="' + p.name + '" data-price="' + p.price + '">' +
+    '<a href="product.html?id=' + p.id + '" class="card-link">' +
+      '<img src="' + p.image + '" alt="' + p.name + '">' +
+      '<div class="card-body">' +
+        '<p><b>' + p.name + '</b></p>' +
+        '<p><small>Color: ' + p.color + '</small></p>' +
+        '<p><small>Price: <span class="slash">₦' + p.oldPrice.toLocaleString() + '</span></small></p>' +
+        '<p><small>Now ₦' + p.price.toLocaleString() + '</small></p>' +
+        '<p class="view-details">View Details →</p>' +
+      '</div>' +
+    '</a>' +
+    '<button class="ATC" onclick="addToCart(' + p.id + ', this)">Add to Cart</button>' +
+  '</div>';
 }
 
-function setFilter(filter){
+function setFilter(filter) {
   currentFilter = filter;
-  document.querySelectorAll('.cat-btn').forEach(b => {
+  document.querySelectorAll('.cat-btn').forEach(function (b) {
     b.classList.toggle('active', b.dataset.filter === filter);
   });
   renderProducts();
 }
 
-function renderProducts(){
-  const grid = document.getElementById('productGrid');
-  if(!grid) return;
-  const filtered = currentFilter === 'all' ? allProducts : allProducts.filter(p => p.category === currentFilter);
-  if(filtered.length === 0){
-    grid.innerHTML = `<p style="text-align:center; padding:20px;">No cakes in this category yet.</p>`;
+function renderProducts() {
+  var grid = document.getElementById('productGrid');
+  if (!grid) return;
+  var filtered = currentFilter === 'all' ? allProducts : allProducts.filter(function (p) { return p.category === currentFilter; });
+  if (filtered.length === 0) {
+    grid.innerHTML = '<p style="text-align:center; padding:20px;">No cakes in this category yet.</p>';
     return;
   }
   grid.innerHTML = filtered.map(cardHTML).join('');
 }
 
-function renderBestSellers(){
-  const track = document.getElementById('bestSlider');
-  if(!track) return;
-  const best = allProducts.filter(p => p.category === 'best-sellers');
+function renderBestSellers() {
+  var track = document.getElementById('bestSlider');
+  if (!track) return;
+  var best = allProducts.filter(function (p) { return p.category === 'best-sellers'; });
   track.innerHTML = best.map(cardHTML).join('');
 }
 
-// Slider Arrows
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-if(prevBtn){
-  prevBtn.addEventListener('click', () => {
+var prevBtn = document.getElementById('prevBtn');
+var nextBtn = document.getElementById('nextBtn');
+if (prevBtn) {
+  prevBtn.addEventListener('click', function () {
     document.getElementById('bestSlider').scrollBy({ left: -240, behavior: 'smooth' });
   });
 }
-if(nextBtn){
-  nextBtn.addEventListener('click', () => {
+if (nextBtn) {
+  nextBtn.addEventListener('click', function () {
     document.getElementById('bestSlider').scrollBy({ left: 240, behavior: 'smooth' });
   });
 }
 
-// Category Tabs
-document.querySelectorAll('.cat-btn').forEach(btn => {
-  btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+document.querySelectorAll('.cat-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () { setFilter(btn.dataset.filter); });
 });
 
-// NAV LINKS - Close menu on EVERY nav click, including Cart
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    closeMenu();
-  });
+document.querySelectorAll('.nav-links a').forEach(function (link) {
+  link.addEventListener('click', function () { closeMenu(); });
 });
 
-// NAV FILTERS - Home / Best Sellers / Special Cakes / Dessert / All
-document.querySelectorAll('[data-nav-filter]').forEach(link => {
-  link.addEventListener('click', (e) => {
-    const filter = link.dataset.navFilter;
-    if(filter === 'home'){
+document.querySelectorAll('[data-nav-filter]').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    var filter = link.dataset.navFilter;
+    if (filter === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setFilter('all');
       closeMenu();
@@ -138,108 +130,140 @@ document.querySelectorAll('[data-nav-filter]').forEach(link => {
   });
 });
 
-// Search Filter
-const searchBar = document.getElementById('searchBar');
-if(searchBar){
-  searchBar.addEventListener('input', () => {
-    const q = searchBar.value.toLowerCase().trim();
-    document.querySelectorAll('#productGrid .card').forEach(card => {
-      const name = card.dataset.name.toLowerCase();
+var searchBar = document.getElementById('searchBar');
+if (searchBar) {
+  searchBar.addEventListener('input', function () {
+    var q = searchBar.value.toLowerCase().trim();
+    document.querySelectorAll('#productGrid .card').forEach(function (card) {
+      var name = card.dataset.name.toLowerCase();
       card.style.display = name.includes(q) ? 'flex' : 'none';
     });
   });
 }
 
 // --- CART ---
-let cart = JSON.parse(localStorage.getItem('magnesiaCart')) || [];
-const cartCount = document.getElementById('cartCount');
-const cartBox = document.getElementById('cartBox');
-const cartItemsDiv = document.getElementById('cartItems');
-const cartTotalSpan = document.getElementById('cartTotal');
-const checkoutWA = document.getElementById('checkoutWA');
+var cart = JSON.parse(localStorage.getItem('magnesiaCart')) || [];
+var cartCount = document.getElementById('cartCount');
+var cartBox = document.getElementById('cartBox');
+var cartItemsDiv = document.getElementById('cartItems');
+var cartTotalSpan = document.getElementById('cartTotal');
+var checkoutWA = document.getElementById('checkoutWA');
 
-function addToCart(id, btn){
-  const p = allProducts.find(x => x.id == id);
-  if(!p) return;
-  const found = cart.find(c => c.id == id);
-  if(found) found.qty++;
-  else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+function getCartKey(c) {
+  if (c.key) return c.key;
+  return c.id + '|' + (c.flavour || 'Vanilla Flavour') + '|' + ((c.colors || []).join(',')) + '|' + (c.message || '');
+}
+
+function addToCart(id, btn) {
+  var p = allProducts.find(function (x) { return x.id == id; });
+  if (!p) return;
+  var key = p.id + '|Vanilla Flavour||';
+  var found = null;
+  for (var i = 0; i < cart.length; i++) {
+    if (getCartKey(cart[i]) === key) { found = cart[i]; break; }
+  }
+  if (found) found.qty++;
+  else cart.push({ id: p.id, key: key, name: p.name, price: p.price, flavour: 'Vanilla Flavour', flavourExtra: 0, colors: [], message: '', qty: 1 });
   updateCartUI();
 
-  if(btn){
-    const originalText = btn.innerText;
-    btn.innerText = "Added to Cart ✓";
-    btn.style.background = "#25D366";
-    btn.style.color = "#fff";
-    setTimeout(() => {
+  if (btn) {
+    var originalText = btn.innerText;
+    btn.innerText = 'Added to Cart ✓';
+    btn.style.background = '#25D366';
+    btn.style.color = '#fff';
+    setTimeout(function () {
       btn.innerText = originalText;
-      btn.style.background = "";
-      btn.style.color = "";
+      btn.style.background = '';
+      btn.style.color = '';
     }, 1200);
   }
 }
 
-function changeQty(id, delta){
-  const item = cart.find(c => c.id == id);
-  if(!item) return;
+function changeQty(encodedKey, delta) {
+  var key = decodeURIComponent(encodedKey);
+  var item = null;
+  for (var i = 0; i < cart.length; i++) {
+    if (getCartKey(cart[i]) === key) { item = cart[i]; break; }
+  }
+  if (!item) return;
   item.qty += delta;
-  if(item.qty <= 0) cart = cart.filter(c => c.id != id);
+  if (item.qty <= 0) cart = cart.filter(function (c) { return getCartKey(c) !== key; });
   updateCartUI();
 }
 
-function removeFromCart(id){
-  cart = cart.filter(c => c.id != id);
+function removeFromCart(encodedKey) {
+  var key = decodeURIComponent(encodedKey);
+  cart = cart.filter(function (c) { return getCartKey(c) !== key; });
   updateCartUI();
 }
 
-const clearBtn = document.getElementById('clearCartBtn');
-if(clearBtn){
-  clearBtn.addEventListener('click', () => { cart = []; updateCartUI(); });
+var clearBtn = document.getElementById('clearCartBtn');
+if (clearBtn) {
+  clearBtn.addEventListener('click', function () { cart = []; updateCartUI(); });
 }
 
-function updateCartUI(){
-  if(!cartBox) return;
+function updateCartUI() {
+  if (!cartBox) return;
   localStorage.setItem('magnesiaCart', JSON.stringify(cart));
-  if(cartCount) cartCount.innerText = cart.reduce((s,i) => s + i.qty, 0);
+  if (cartCount) cartCount.innerText = cart.reduce(function (s, i) { return s + i.qty; }, 0);
 
-  if(cart.length === 0){
+  if (cart.length === 0) {
     cartBox.style.display = 'none';
-    if(cartItemsDiv) cartItemsDiv.innerHTML = '';
-    if(cartTotalSpan) cartTotalSpan.innerText = '0';
+    if (cartItemsDiv) cartItemsDiv.innerHTML = '';
+    if (cartTotalSpan) cartTotalSpan.innerText = '0';
     return;
   }
 
   cartBox.style.display = 'block';
-  cartItemsDiv.innerHTML = cart.map(c => `
-    <div class="cart-row">
-      <span>${c.name} - ₦${(c.price * c.qty).toLocaleString()}</span>
-      <span>
-        <button class="qty-btn" onclick="changeQty(${c.id}, -1)">-</button>
-        <b style="margin:0 6px">${c.qty}</b>
-        <button class="qty-btn" onclick="changeQty(${c.id}, 1)">+</button>
-        <button class="remove-btn" onclick="removeFromCart(${c.id})">Remove</button>
-      </span>
-    </div>`).join('');
 
-  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  if(cartTotalSpan) cartTotalSpan.innerText = total.toLocaleString();
+  var html = '';
+  for (var i = 0; i < cart.length; i++) {
+    var c = cart[i];
+    var key = encodeURIComponent(getCartKey(c));
+    var extra = '';
+    if (c.flavour) extra += '<br><small>Flavour: ' + c.flavour + '</small>';
+    if (c.colors && c.colors.length) extra += '<br><small>Colour: ' + c.colors.join(', ') + '</small>';
+    if (c.message) extra += '<br><small>Message: "' + c.message + '"</small>';
 
-  if(checkoutWA){
-    const waText = `Hi Magnesia Cakes, I am placing an order for:\n${cart.map(c => `- ${c.name} x${c.qty}`).join('\n')}\nTotal: ₦${total.toLocaleString()}`;
-    checkoutWA.href = `https://wa.me/2347033189863?text=${encodeURIComponent(waText)}`;
+    html += '<div class="cart-row">' +
+      '<span><b>' + c.name + '</b> - ₦' + (c.price * c.qty).toLocaleString() + extra + '</span>' +
+      '<span>' +
+        '<button class="qty-btn" onclick="changeQty(\'' + key + '\', -1)">-</button>' +
+        '<b style="margin:0 6px">' + c.qty + '</b>' +
+        '<button class="qty-btn" onclick="changeQty(\'' + key + '\', 1)">+</button>' +
+        '<button class="remove-btn" onclick="removeFromCart(\'' + key + '\')">Remove</button>' +
+      '</span>' +
+    '</div>';
+  }
+  cartItemsDiv.innerHTML = html;
+
+  var total = cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+  if (cartTotalSpan) cartTotalSpan.innerText = total.toLocaleString();
+
+  if (checkoutWA) {
+    var lines = [];
+    for (var j = 0; j < cart.length; j++) {
+      var item = cart[j];
+      var line = '- ' + item.name + ' x' + item.qty + ' (₦' + (item.price * item.qty).toLocaleString() + ')';
+      if (item.flavour) line += '\n  Flavour: ' + item.flavour;
+      if (item.colors && item.colors.length) line += '\n  Colour: ' + item.colors.join(', ');
+      if (item.message) line += '\n  Message: "' + item.message + '"';
+      lines.push(line);
+    }
+    var waText = 'Hi Magnesia Cakes, I am placing an order for:\n' + lines.join('\n') + '\nTotal: ₦' + total.toLocaleString();
+    checkoutWA.href = 'https://wa.me/2347033189863?text=' + encodeURIComponent(waText);
   }
 }
 
-// Load Products
 fetch('products.json')
-  .then(r => r.json())
-  .then(data => {
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
     allProducts = data;
     renderBestSellers();
     renderProducts();
     updateCartUI();
   })
-  .catch(err => {
+  .catch(function (err) {
     console.log('products.json not found', err);
     updateCartUI();
   });
