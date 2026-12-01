@@ -121,7 +121,7 @@ function updateDetailPrice() {
     '\nCake Message: ' + (msg || 'None') +
     '\nPrice: ₦' + (finalPrice * qty).toLocaleString();
   var waBtn = document.getElementById('buyNowWA');
-  if (waBtn) waBtn.href = 'https://wa.me/2349156002887?text=' + encodeURIComponent(waText);
+  if (waBtn) waBtn.href = `https://wa.me/2347033189863?text=` + encodeURIComponent(waText);
 }
 
 document.addEventListener('input', function (e) {
