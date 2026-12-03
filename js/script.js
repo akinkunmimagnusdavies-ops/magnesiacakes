@@ -65,7 +65,6 @@ function cardHTML(p) {
               '</div>' +
     '</a>' +
     '<button class="ATC" onclick="window.location.href=\'product.html?id=' + p.id + '\'">Buy Now →</button>' +
-    '<button class="ATC" onclick="addToCart(' + p.id + ', this)">Add to Cart</button>' +
   '</div>';
 }
 
