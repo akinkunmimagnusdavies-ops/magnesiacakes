@@ -5,24 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Magnesia Cakes</title>
   <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Baloo+2:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header>
     <div class="head-logo">
-      <img src="images/logo.jpg" alt="Magnesia Cakes Logo">
+      <a href="index.html"><img src="images/logo.jpg" alt="Magnesia Cakes Logo"></a>
     </div>
 
-    <div class="biz-name titan-one-regular"><h2><span class="red">MA</span><span class="blue">GN</span><span class="yellow">ES</span><span class="purple">IA</span> <span class="pink">CAK</span><span class="orange">ES</span> </h2></div>
+    <div class="biz-name titan-one-regular"><h2><span class="red">MA</span><span class="blue">GN</span><span class="yellow">ES</span><span class="purple">IA</span> <span class="pink">CAK</span><span class="orange">ES</span></h2></div>
 
     <nav>
-      <div class="search-wrap">
-        <input type="text" id="searchBar" class="search-bar" placeholder="Search cakes...">
-        <button class="search-btn" onclick="toggleSearch()" aria-label="Search">
-          <img src="images/icon1.png" alt="Search" width="20" height="20">
-        </button>
-      </div>
-
       <a href="#cartBox" class="cart-icon cart-icon-top">🛒 <span id="cartCount">0</span></a>
 
       <ul class="nav-links">
@@ -37,7 +30,6 @@
     </nav>
   </header>
 
-  <!-- Hero / Catch -->
   <section class="catch">
     <h2>Beautifully crafted cakes. <br>Unforgettable flavours.
       <br>Made with love.
@@ -66,45 +58,41 @@
     </div>
   </div>
 
-<!-- BEST SELLERS SLIDER -->
-<section id="bestSellers">
-  <div class="section-head">
-    <h2>🔥 Best Sellers</h2>
-    <div class="slider-btns">
-      <button id="prevBtn">←</button>
-      <button id="nextBtn">→</button>
+  <section id="bestSellers">
+    <div class="section-head">
+      <h2>🔥 Best Sellers</h2>
+      <div class="slider-btns">
+        <button id="prevBtn">←</button>
+        <button id="nextBtn">→</button>
+      </div>
     </div>
-  </div>
-  <div class="slider-wrap">
-    <div class="slider-track" id="bestSlider"></div>
-  </div>
-</section>
-
-<!-- SHOP WITH CATEGORIES -->
-<section id="shop">
-  <h2>Our Cakes</h2>
-  <div class="category-tabs">
-    <button class="cat-btn active" data-filter="all">All</button>
-    <button class="cat-btn" data-filter="best-sellers">Best Sellers</button>
-    <button class="cat-btn" data-filter="special-cakes">Special Cakes</button>
-    <button class="cat-btn" data-filter="desserts">Dessert</button>
-  </div>
-
-  <div class="grid" id="productGrid"></div>
-
-  <!-- Cart Display -->
-  <div id="cartBox">
-    <h3>Your Cart</h3>
-    <div id="cartItems"></div>
-    <p><b>Total: ₦<span id="cartTotal">0</span></b></p>
-    <div class="cart-actions">
-      <button id="clearCartBtn">Clear Cart</button>
-      <a id="checkoutWA" href="#" target="_blank">Checkout on WhatsApp</a>
+    <div class="slider-wrap">
+      <div class="slider-track" id="bestSlider"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-  <!-- Google Map -->
+  <section id="shop">
+    <h2>Our Cakes</h2>
+    <div class="category-tabs">
+      <button class="cat-btn active" data-filter="all">All</button>
+      <button class="cat-btn" data-filter="best-sellers">Best Sellers</button>
+      <button class="cat-btn" data-filter="special-cakes">Special Cakes</button>
+      <button class="cat-btn" data-filter="desserts">Dessert</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <div id="cartBox">
+      <h3>Your Cart</h3>
+      <div id="cartItems"></div>
+      <p><b>Total: ₦<span id="cartTotal">0</span></b></p>
+      <div class="cart-actions">
+        <button id="clearCartBtn">Clear Cart</button>
+        <a id="checkoutWA" href="#" target="_blank">Checkout on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
   <section class="map-section">
     <h2>Find Us In Dawaki, Abuja</h2>
     <p>Come taste happiness — or order online and we deliver to you.</p>
@@ -113,7 +101,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-grid">
       <div>
@@ -140,6 +127,9 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/2347033189863?text=Hi%20Magnesia%20Cakes%2C%20I%20want%20to%20order%20a%20cake" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">💬</a>
+
+  <script src="js/script.js?v=5"></script>
 </body>
 </html>
