@@ -161,7 +161,7 @@ footer{ background: #460012; color:#fff; padding:40px 5% 20px; }
   .nav-links.show { display: flex; }
   .nav-links li { width: 100%; text-align: center; }
   .nav-links li a { display: block; padding: 12px; border-bottom: none; }
-  .hamburger { display: block; }
+  .hamburger { display: block; border:none; background:none; font-size: 28px; cursor: pointer; }
   .search-bar.open { width: 140px; }
   .catch { padding: 36px 16px; margin: 12px; border-radius: 20px; }
   .catch h2 { font-size: 20px; }
