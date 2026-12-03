@@ -47,8 +47,8 @@ fetch('products.json')
             '<label for="flavourSelect"><b>Choose Flavour</b></label>' +
             '<select id="flavourSelect" onchange="updateDetailPrice()">' +
               '<option value="Vanilla Flavour" data-extra="0">Vanilla Flavour - ₦0.00</option>' +
-              '<option value="Chocolate Flavour" data-extra="3000">Chocolate Flavour - ₦3,000</option>' +
-              '<option value="Red Velvet" data-extra="5000">Red Velvet - ₦5,000</option>' +
+              '<option value="Chocolate Flavour" data-extra="2000">Chocolate Flavour - ₦2,000</option>' +
+              '<option value="Red Velvet" data-extra="3500">Red Velvet - ₦3,500</option>' +
             '</select>' +
           '</div>' +
 

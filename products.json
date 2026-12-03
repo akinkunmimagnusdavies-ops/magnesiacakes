@@ -76,10 +76,16 @@
     "description": "Light, fluffy and dangerously delicious! Our Red Velvet Whipped Cake is whipped to perfection — soft cream, soft cake, pure happiness in every bite.",
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Classic Red Velvet", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
-  { "id": 8, "name": "Vanilla Bliss Cake", "category": "special-cakes", "color": "White & Cream", "price": 25500, "oldPrice": 27500, "image": "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=600&q=80" },
-{ "id": 9, "name": "Strawberry Cupcake Box", "category": "desserts", "color": "Pink", "price": 15000, "oldPrice": 18000, "image": "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" },
-{ "id": 10, "name": "Choco Dessert Jar", "category": "desserts", "color": "Chocolate", "price": 12000, "oldPrice": 15000, "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" },
-{ "id": 11, "name": "Anniversary Love Cake", "category": "special-cakes", "color": "Red & White", "price": 30000, "oldPrice": 35000, "image": "https://images.unsplash.com/photo-1588195538326-2e20e16e7d0a?w=600&q=80" },
-{ "id": 12, "name": "Golden Celebration Cake", "category": "special-cakes", "color": "Gold", "price": 28000, "oldPrice": 32000, "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" }
+  { "id": 8, "name": "Midnight Royale", "category": "special-cakes", "color": "Black", "price": 80000, "oldPrice": 85500, "image": "images/midnight royale.jpg" },
+{ "id": 9, "name": "Midnight Royale Two Tier", "category": "special-cakes", "color": "Black", "price": 120000, "oldPrice": 125000, "image": "images/midnight royale-2.jpg" },
+{ "id": 10, "name": "Magnesia Monarch", "category": "special-cakes", "color": "White", "price": 60000, "oldPrice": 65000, "image": "images/magnesia monarch.jpg" },
+{ "id": 11,   "name": "Imperial Choco Gold", "category": "special-cakes", "color": "White", "price": 85000, "oldPrice": 90000, "image": "images/imperial choco gold.jpg" },
+{ "id": 12, "name": "Magnesia Dynasty Cake", "category": "special-cakes", "color": "White", "price": 120000, "oldPrice": 125000, "image": "images/magnesia dynasty cake.jpg" },
+{ "id": 13, "name": "Childrens Character Cake (Medium)", "category": "special-cakes", "color": "White", "price": 50000, "oldPrice": 55000, "image": "images/childrens character cake.jpg" },
+{ "id": 14, "name": "Childrens Character Cake (Large)", "category": "special-cakes", "color": "White", "price": 80000, "oldPrice": 85000, "image": "images/childrens character cake.jpg" },
+{ "id": 15, "name": "The Golden Baroque Cake", "category": "special-cakes", "color": "Black", "price": 60000, "oldPrice": 65000, "image": "images/golden baroque cake.jpg" },
+{ "id": 16, "name": "Magnesia Noir Vintage", "category": "special-cakes", "color": "Black", "price": 80000, "oldPrice": 85000, "image": "images/magnesia noir vintage.jpg" },
+{ "id": 17, "name": "Magnesia Blush and Gold", "category": "special-cakes", "color": "White & Pink", "price": 75000, "oldPrice": 80000, "image": "images/magnesia blush and gold.jpg" },
+{ "id": 18, "name": "Magnesia Symphony Box", "category": "special-cakes", "color": "Various", "price": 16000, "oldPrice": 18000, "image": "images/magnesia symphony box.jpg" }
 ]
 

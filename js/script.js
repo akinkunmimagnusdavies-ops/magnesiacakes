@@ -62,9 +62,9 @@ function cardHTML(p) {
         '<p><small>Color: ' + p.color + '</small></p>' +
         '<p><small>Price: <span class="slash">₦' + p.oldPrice.toLocaleString() + '</span></small></p>' +
         '<p><small>Now ₦' + p.price.toLocaleString() + '</small></p>' +
-        '<p class="view-details">View Details →</p>' +
-      '</div>' +
+              '</div>' +
     '</a>' +
+    '<button class="ATC" onclick="window.location.href=\'product.html?id=' + p.id + '\'">Buy Now →</button>' +
     '<button class="ATC" onclick="addToCart(' + p.id + ', this)">Add to Cart</button>' +
   '</div>';
 }
