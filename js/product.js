@@ -3,6 +3,13 @@ function toggleMenu() {
   if (links) links.classList.toggle('show');
 }
 
+// Helper: supports both old "category" and new "categories" array
+function getCategories(p) {
+  if (Array.isArray(p.categories)) return p.categories;
+  if (p.category) return [p.category];
+  return [];
+}
+
 var params = new URLSearchParams(window.location.search);
 var productId = parseInt(params.get('id'));
 
@@ -29,12 +36,16 @@ fetch('products.json')
       detailsHTML += '<li>✔️ ' + detailsList[i] + '</li>';
     }
 
+    // Multi-category badge - shows all categories e.g "best sellers • birthday"
+    var categories = getCategories(p);
+    var badgeText = categories.join(' • ').replaceAll('-', ' ');
+
     container.innerHTML =
       '<a href="index.html#shop" class="back-link">← Back to Cakes</a>' +
       '<div class="detail-grid">' +
         '<div class="detail-img">' +
           '<img src="' + p.image + '" alt="' + p.name + '">' +
-          '<span class="detail-badge">' + p.category.replace('-', ' ') + '</span>' +
+          '<span class="detail-badge">' + badgeText + '</span>' +
         '</div>' +
         '<div class="detail-info">' +
           '<h1>' + p.name + '</h1>' +

@@ -8,6 +8,16 @@ function closeMenu() {
   if (links) links.classList.remove('show');
 }
 
+// ===== HELPER: MULTI-CATEGORY =====
+function getCategories(p) {
+  if (Array.isArray(p.categories)) return p.categories;
+  if (p.category) return [p.category];
+  return [];
+}
+function hasCategory(p, cat) {
+  return getCategories(p).includes(cat);
+}
+
 // ===== COUNTER =====
 var counter = document.getElementById('counter');
 if (counter) {
@@ -64,7 +74,8 @@ function setFilter(filter) {
 function renderProducts() {
   var grid = document.getElementById('productGrid');
   if (!grid) return;
-  var filtered = currentFilter === 'all' ? allProducts : allProducts.filter(function (p) { return p.category === currentFilter; });
+  // FIXED: now checks if product HAS the category inside its array
+  var filtered = currentFilter === 'all' ? allProducts : allProducts.filter(function (p) { return hasCategory(p, currentFilter); });
   if (filtered.length === 0) {
     grid.innerHTML = '<p style="text-align:center; padding:20px;">No cakes in this category yet.</p>';
     return;
@@ -75,7 +86,8 @@ function renderProducts() {
 function renderBestSellers() {
   var track = document.getElementById('bestSlider');
   if (!track) return;
-  var best = allProducts.filter(function (p) { return p.category === 'best-sellers'; });
+  // FIXED: now works with categories array
+  var best = allProducts.filter(function (p) { return hasCategory(p, 'best-sellers'); });
   track.innerHTML = best.map(cardHTML).join('');
 }
 

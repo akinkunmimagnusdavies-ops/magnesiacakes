@@ -1,8 +1,41 @@
 [
   {
     "id": 1,
+    "name": "Magnesia Duo Deluxe Box",
+    "categories": ["best-sellers", "desserts"],
+    "color": "White",
+    "price": 12000,
+    "oldPrice": 13500,
+    "image": "images/duo deluxe.jpg",
+    "description": "Soft & romantic. A box of happiness! The Duo Deluxe is a mix of chocolate and red velvet —. Perfect for birthdays, proposals and sweet surprises.",
+    "details": ["Size: 4 Pcs", "Serves: 4 People", "Flavour: Chocolate and Red Velvet", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 2,
+    "name": "Magnesia Symphony Box",
+    "categories": ["best-sellers", "desserts"],
+    "color": "Various",
+    "price": 16000,
+    "oldPrice": 18000,
+    "image": "images/magnesia symphony box.jpg",
+    "description": "A little box of happiness! The Symphony Box is a mix of sweet treats in one box — perfect for gifting, cravings, or when you just want to taste a little bit of everything.",
+    "details": ["Size: 8 Pcs", "Serves: 8 People", "Flavour: Mixed", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 3,
+    "name": "Christmas Rose Garden",
+    "categories": ["best-sellers"],
+    "color": "White",
+    "price": 25500,
+    "oldPrice": 28500,
+    "image": "images/christmas rose.jpg",
+    "description": "Soft, romantic and too pretty to cut! Our Christmas Rose Garden Cake is baked with love, layered with creamy goodness and finished with elegant roses. Perfect for birthdays, proposals and sweet surprises.",
+    "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 4,
     "name": "Rose Garden Cake",
-    "category": "best-sellers",
+    "categories": ["best-sellers"],
     "color": "White",
     "price": 25500,
     "oldPrice": 28500,
@@ -11,9 +44,9 @@
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
   {
-    "id": 2,
+    "id": 5,
     "name": "Choco Cherry Royale",
-    "category": "best-sellers",
+    "categories": ["best-sellers"],
     "color": "Chocolate Brown",
     "price": 29000,
     "oldPrice": 31000,
@@ -22,9 +55,9 @@
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
   {
-    "id": 3,
+    "id": 6,
     "name": "King of the Home",
-    "category": "best-sellers",
+    "categories": ["best-sellers"],
     "color": "White",
     "price": 29000,
     "oldPrice": 31000,
@@ -33,9 +66,9 @@
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
   {
-    "id": 4,
+    "id": 7,
     "name": "Best Wife Cake",
-    "category": "best-sellers",
+    "categories": ["best-sellers"],
     "color": "White",
     "price": 29000,
     "oldPrice": 31000,
@@ -44,9 +77,9 @@
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
   {
-    "id": 5,
+    "id": 8,
     "name": "Locked In Love",
-    "category": "best-sellers",
+    "categories": ["best-sellers"],
     "color": "White",
     "price": 29000,
     "oldPrice": 31000,
@@ -55,9 +88,9 @@
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
   {
-    "id": 6,
+    "id": 9,
     "name": "Red Velvet Special",
-    "category": "best-sellers",
+    "categories": ["special-cakes"],
     "color": "Deep Red & Cream",
     "price": 31000,
     "oldPrice": 33500,
@@ -66,9 +99,9 @@
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Classic Red Velvet", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
   {
-    "id": 7,
+    "id": 10,
     "name": "Red Velvet Whipped Cream Cake",
-    "category": "best-sellers",
+    "categories": ["best-sellers"],
     "color": "Red & White Whipped Cream",
     "price": 31000,
     "oldPrice": 33500,
@@ -76,16 +109,114 @@
     "description": "Light, fluffy and dangerously delicious! Our Red Velvet Whipped Cake is whipped to perfection — soft cream, soft cake, pure happiness in every bite.",
     "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Classic Red Velvet", "Free Sparklers Included", "Same-day Delivery in Abuja"]
   },
-  { "id": 8, "name": "Midnight Royale", "category": "special-cakes", "color": "Black", "price": 80000, "oldPrice": 85500, "image": "images/midnight royale.jpg", "description": "Dark, bold and dangerously delicious! Midnight Royale is for people who love luxury after dark. Deep chocolate, sleek black finish, and a taste that commands attention.", "details": ["Size: 3 layers", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 9, "name": "Midnight Royale Two Tier", "category": "special-cakes", "color": "Black", "price": 120000, "oldPrice": 125000, "image": "images/midnight royale-2.jpg", "description": "Double the height, double the drama! Our Two Tier Midnight Royale is a show-stopper for big birthdays, weddings and grand celebrations. Everybody go look twice.", "details": ["Size: Two Tier", "Serves: 30-40 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 10, "name": "Magnesia Monarch", "category": "special-cakes", "color": "White", "price": 60000, "oldPrice": 65000, "image": "images/magnesia monarch.jpg", "description": "Fit for royalty! The Magnesia Monarch is clean, classy and kingly. Perfect for the man of the house, boss celebrations and men who deserve the best.", "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 11, "name": "Imperial Choco Gold", "category": "special-cakes", "color": "White", "price": 85000, "oldPrice": 90000, "image": "images/imperial choco gold.jpg", "description": "Gold meets chocolate in the most luxurious way! Imperial Choco Gold is rich, shiny and unforgettable. If you want a cake that screams premium, na this one be am.", "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 12, "name": "Magnesia Dynasty Cake", "category": "special-cakes", "color": "White", "price": 120000, "oldPrice": 125000, "image": "images/magnesia dynasty cake.jpg", "description": "Built for a legacy! The Dynasty Cake is grand, majestic and made for celebrations that must be remembered for years. Family events, milestones, big wins — this is your cake.", "details": ["Size: Two Tier", "Serves: 35-45 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 13, "name": "Childrens Character Cake (Medium)", "category": "special-cakes", "color": "White", "price": 50000, "oldPrice": 55000, "image": "images/childrens character cake.jpg", "description": "Watch your child scream with joy! Our Medium Character Cake brings their favourite cartoon to life — colourful, fun and too sweet to forget. Perfect for kids birthdays.", "details": ["Size: Medium", "Serves: 15-20 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 14, "name": "Childrens Character Cake (Large)", "category": "special-cakes", "color": "White", "price": 80000, "oldPrice": 85000, "image": "images/childrens character cake.jpg", "description": "Bigger, bolder, more fun! The Large Character Cake is the star of any kids party. Their favourite character, big size, big smiles, and plenty to share with friends.", "details": ["Size: Large", "Serves: 25-35 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 15, "name": "The Golden Baroque Cake", "category": "special-cakes", "color": "Black", "price": 60000, "oldPrice": 65000, "image": "images/golden baroque cake.jpg", "description": "Old money elegance! The Golden Baroque is vintage, dramatic and dripping with gold. For classy birthdays, anniversaries and people who love timeless beauty.", "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 16, "name": "Magnesia Noir Vintage", "category": "special-cakes", "color": "Black", "price": 80000, "oldPrice": 85000, "image": "images/magnesia noir vintage.jpg", "description": "Moody, elegant and oh-so-classy! Noir Vintage is the cake for lovers of dark beauty and vintage style. Soft inside, stunning outside — a true masterpiece.", "details": ["Size: 3 layers", "Serves: 20-30 People", "Flavour: Chocolate", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 17, "name": "Magnesia Blush and Gold", "category": "special-cakes", "color": "White & Pink", "price": 75000, "oldPrice": 80000, "image": "images/magnesia blush and gold.jpg", "description": "Soft blush, shining gold, pure romance! Blush and Gold is perfect for her — birthdays, bridal showers, proposals and sweet surprises that need that soft feminine touch.", "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"] },
-{ "id": 18, "name": "Magnesia Symphony Box", "category": "desserts", "color": "Various", "price": 16000, "oldPrice": 18000, "image": "images/magnesia symphony box.jpg", "description": "A little box of happiness! The Symphony Box is a mix of sweet treats in one box — perfect for gifting, cravings, or when you just want to taste a little bit of everything.", "details": ["Size: Symphony Box", "Serves: 2-4 People", "Flavour: Mixed", "Free Sparklers Included", "Same-day Delivery in Abuja"] }
+  {
+    "id": 11,
+    "name": "Midnight Royale",
+    "categories": ["special-cakes"],
+    "color": "Black",
+    "price": 80000,
+    "oldPrice": 85500,
+    "image": "images/midnight royale.jpg",
+    "description": "Dark, bold and dangerously delicious! Midnight Royale is for people who love luxury after dark. Deep chocolate, sleek black finish, and a taste that commands attention.",
+    "details": ["Size: 3 layers", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 12,
+    "name": "Midnight Royale Two Tier",
+    "categories": ["special-cakes"],
+    "color": "Black",
+    "price": 120000,
+    "oldPrice": 125000,
+    "image": "images/midnight royale-2.jpg",
+    "description": "Double the height, double the drama! Our Two Tier Midnight Royale is a show-stopper for big birthdays, weddings and grand celebrations. Everybody go look twice.",
+    "details": ["Size: Two Tier", "Serves: 30-40 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 13,
+    "name": "Magnesia Monarch",
+    "categories": ["special-cakes"],
+    "color": "White",
+    "price": 60000,
+    "oldPrice": 65000,
+    "image": "images/magnesia monarch.jpg",
+    "description": "Fit for royalty! The Magnesia Monarch is clean, classy and kingly. Perfect for the man of the house, boss celebrations and men who deserve the best.",
+    "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 14,
+    "name": "Imperial Choco Gold",
+    "categories": ["special-cakes"],
+    "color": "White",
+    "price": 85000,
+    "oldPrice": 90000,
+    "image": "images/imperial choco gold.jpg",
+    "description": "Gold meets chocolate in the most luxurious way! Imperial Choco Gold is rich, shiny and unforgettable. If you want a cake that screams premium, na this one be am.",
+    "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 15,
+    "name": "Magnesia Dynasty Cake",
+    "categories": ["special-cakes"],
+    "color": "White",
+    "price": 120000,
+    "oldPrice": 125000,
+    "image": "images/magnesia dynasty cake.jpg",
+    "description": "Built for a legacy! The Dynasty Cake is grand, majestic and made for celebrations that must be remembered for years. Family events, milestones, big wins — this is your cake.",
+    "details": ["Size: Two Tier", "Serves: 35-45 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 16,
+    "name": "Childrens Character Cake (Medium)",
+    "categories": ["special-cakes"],
+    "color": "White",
+    "price": 50000,
+    "oldPrice": 55000,
+    "image": "images/childrens character cake.jpg",
+    "description": "Watch your child scream with joy! Our Medium Character Cake brings their favourite cartoon to life — colourful, fun and too sweet to forget. Perfect for kids birthdays.",
+    "details": ["Size: Medium", "Serves: 15-20 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 17,
+    "name": "Childrens Character Cake (Large)",
+    "categories": ["special-cakes"],
+    "color": "White",
+    "price": 80000,
+    "oldPrice": 85000,
+    "image": "images/childrens character cake.jpg",
+    "description": "Bigger, bolder, more fun! The Large Character Cake is the star of any kids party. Their favourite character, big size, big smiles, and plenty to share with friends.",
+    "details": ["Size: Large", "Serves: 25-35 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 18,
+    "name": "The Golden Baroque Cake",
+    "categories": ["special-cakes"],
+    "color": "Black",
+    "price": 60000,
+    "oldPrice": 65000,
+    "image": "images/golden baroque cake.jpg",
+    "description": "Old money elegance! The Golden Baroque is vintage, dramatic and dripping with gold. For classy birthdays, anniversaries and people who love timeless beauty.",
+    "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 19,
+    "name": "Magnesia Noir Vintage",
+    "categories": ["special-cakes"],
+    "color": "Black",
+    "price": 80000,
+    "oldPrice": 85000,
+    "image": "images/magnesia noir vintage.jpg",
+    "description": "Moody, elegant and oh-so-classy! Noir Vintage is the cake for lovers of dark beauty and vintage style. Soft inside, stunning outside — a true masterpiece.",
+    "details": ["Size: 3 layers", "Serves: 20-30 People", "Flavour: Chocolate", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  },
+  {
+    "id": 20,
+    "name": "Magnesia Blush and Gold",
+    "categories": ["special-cakes"],
+    "color": "White & Pink",
+    "price": 75000,
+    "oldPrice": 80000,
+    "image": "images/magnesia blush and gold.jpg",
+    "description": "Soft blush, shining gold, pure romance! Blush and Gold is perfect for her — birthdays, bridal showers, proposals and sweet surprises that need that soft feminine touch.",
+    "details": ["Size: 11 Inches", "Serves: 20-30 People", "Flavour: Vanilla", "Free Sparklers Included", "Same-day Delivery in Abuja"]
+  }
 ]
-
