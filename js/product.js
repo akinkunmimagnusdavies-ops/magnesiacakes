@@ -41,7 +41,7 @@ fetch('products.json')
     var badgeText = categories.join(' • ').replaceAll('-', ' ');
 
     container.innerHTML =
-      '<a href="index.html#shop" class="back-link">← Back to Cakes</a>' +
+      '<a href="/#shop" class="back-link">← Back to Cakes</a>' +
       '<div class="detail-grid">' +
         '<div class="detail-img">' +
           '<img src="' + p.image + '" alt="' + p.name + '">' +
