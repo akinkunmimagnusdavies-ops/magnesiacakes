@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "rediredcts": [
-    {"source": "/index.html", "destination": "/", "permanent": true}
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
   ]
 }
